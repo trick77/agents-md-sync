@@ -37,8 +37,8 @@
     "build": "tsc -p tsconfig.build.json",
     "test": "npm run check:samples && npm run lint && vitest run",
     "dev": "node --import tsx src/index.ts",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "oxlint . --disable-nested-config --type-aware --max-warnings 0 --report-unused-disable-directives",
+    "lint:fix": "oxlint . --disable-nested-config --type-aware --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "render:samples": "node --import tsx scripts/render-samples.ts",
@@ -52,14 +52,12 @@
     "commander": "^15.0.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/node": "^26.0.0",
-    "eslint": "^10.2.0",
-    "eslint-config-prettier": "^10.1.8",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
     "prettier": "^3.8.2",
     "tsx": "^4.19.0",
-    "typescript": "^6.0.2",
-    "typescript-eslint": "^8.72.1",
+    "typescript": "7.1.2",
     "vitest": "^5.0.1"
   }
 }
